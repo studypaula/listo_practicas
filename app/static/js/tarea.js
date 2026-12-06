@@ -15,7 +15,7 @@ actualizarContador();
 campoTitulo.addEventListener("input", actualizarContador);
 
 formulario.addEventListener("submit", (evento) => {
-limpiarErrores();
+limpiarErrores(formulario);
 const titulo = campoTitulo.value.trim();
 if (titulo === "") {
 mostrarError(campoTitulo, "Escribe un título: solo con espacios no vale.");
