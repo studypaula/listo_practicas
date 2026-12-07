@@ -10,7 +10,7 @@
 {% else %}
     <p class="stats-number">{{ stats.percent }} %</p>
     <p class="text-muted">Has terminado {{ stats.done }} de {{ stats.total }} tareas.</p>
-    
+
     <h2 class="h5 mt-4">Te quedan</h2>
     <ul>
         {% for task in pending_tasks %}
