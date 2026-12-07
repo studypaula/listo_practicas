@@ -45,9 +45,8 @@ def count():
 def create():
     form = TaskForm()
     if form.validate_on_submit():
-        services.create_task(current_user, form.title.data, form.description.data)
         task = services.create_task(current_user, form.title.data, form.description.data)
-        flash(f"Tarea creada: <<{task.title}>>.", "success")
+        flash(f"Tarea creada: «{task.title}».", "success")
         return redirect(url_for("tasks.index"))
     return render_template("tasks/form.html", form=form, title="Nueva tarea")
 

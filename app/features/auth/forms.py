@@ -4,7 +4,8 @@ from flask_wtf import FlaskForm
 from wtforms import BooleanField, EmailField, PasswordField, StringField, SubmitField
 from wtforms.validators import DataRequired, Email, EqualTo, Length, ValidationError
 
-DNI_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE" #la letra es la del resto de dividir entre 23
+DNI_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE"  # la letra es la del resto de dividir entre 23
+
 
 class RegisterForm(FlaskForm):
     class Meta:
@@ -27,8 +28,9 @@ class RegisterForm(FlaskForm):
         dni = field.data.strip()
         if not re.fullmatch(r"[0-9]{8}[A-Z]", dni):
             raise ValidationError("Escribe ocho digitos y una letra mayúscula.")
-        if DNI_LETTERS[int(dni[:8])%23]!= dni[8]:
+        if DNI_LETTERS[int(dni[:8]) % 23] != dni[8]:
             raise ValidationError("La letra del DNI no es correcta")
+
 
 class LoginForm(FlaskForm):
     class Meta:
