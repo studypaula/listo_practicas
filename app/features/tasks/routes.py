@@ -1,4 +1,4 @@
-from flask import abort, flash, redirect, render_template, url_for
+from flask import abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user, login_required
 
 from app.features.tasks import services, tasks_bp
@@ -27,9 +27,17 @@ def stats():
 @tasks_bp.route("/count")
 @login_required
 def count():
+    state = request.args.get("state", "pending")
     tasks = services.list_tasks(current_user)
-    pending = len([task for task in tasks if not task.done])
-    return f"{pending} de {len(tasks)}"
+    if state == "pending":
+        sub_tasks = len([task for task in tasks if not task.done])
+    elif state == "done":
+        sub_tasks = len([task for task in tasks if task.done])
+    elif state == "all":
+        sub_tasks = len(tasks)
+    else:
+        return "Estado no válido: usa pending, done o all", 400
+    return f"{sub_tasks} de {len(tasks)}"
 
 
 @tasks_bp.route("/new", methods=["GET", "POST"])
