@@ -55,12 +55,13 @@ def delete_task(task):
     db.session.delete(task)
     db.session.commit()
 
+
 def task_stats(user):
     """Cuántas tareas tiene el usuario, cuántas ha terminado y qué pocentaje supone."""
     tasks = list_tasks(user)
     done = len([task for task in tasks if task.done])
-    percent = round(done*100 / len(tasks)) if tasks else 0
-    return{
+    percent = round(done * 100 / len(tasks)) if tasks else 0
+    return {
         "total": len(tasks),
         "done": done,
         "pending": len(tasks) - done,
